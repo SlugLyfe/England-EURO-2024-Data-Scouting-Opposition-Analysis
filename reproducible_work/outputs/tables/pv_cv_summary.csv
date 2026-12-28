@@ -1,0 +1,41 @@
+label,stage,model,layer,log_loss,log_loss_sd,brier_skill,brier_skill_sd,folds
+label_concede,ablation,trees,4 minus control,0.04129,0.00495,0.00279,0.00269,5
+label_concede,ablation,trees,4 minus goal_side,0.0413,0.00493,0.00236,0.00204,5
+label_concede,ablation,trees,4 minus lanes,0.04126,0.00493,0.00292,0.00221,5
+label_concede,ablation,trees,4 minus pressure,0.04127,0.00495,0.00291,0.00241,5
+label_concede,layers,logistic,1 base rate,0.04149,0.00492,0.0,0.0,5
+label_concede,layers,logistic,2 location,0.04126,0.00486,0.00221,0.00074,5
+label_concede,layers,logistic,3 + event (VAEP),0.04106,0.0049,0.00465,0.00215,5
+label_concede,layers,logistic,4 + 360 (all),0.04101,0.00488,0.00562,0.00213,5
+label_concede,layers,logistic,xT only,0.04145,0.0049,0.00036,0.00024,5
+label_concede,layers,trees,1 base rate,0.04149,0.00492,0.0,0.0,5
+label_concede,layers,trees,2 location,0.04121,0.00491,0.00325,0.00147,5
+label_concede,layers,trees,3 + event (VAEP),0.04132,0.00495,0.00206,0.00295,5
+label_concede,layers,trees,4 + 360 (all),0.04126,0.00496,0.00305,0.00248,5
+label_concede,layers,trees,xT only,0.04127,0.00492,0.00244,0.00072,5
+label_concede,threshold,trees,bypassed all visible,0.04126,0.00495,0.00307,0.00232,5
+label_concede,threshold,trees,bypassed shared area,0.04126,0.00496,0.00305,0.00248,5
+label_concede,threshold,trees,lanes 2 units,0.04126,0.00493,0.00295,0.00226,5
+label_concede,threshold,trees,lanes 3 units,0.04124,0.00494,0.00335,0.00213,5
+label_concede,threshold,trees,pressure radius 3,0.04125,0.00494,0.00324,0.00229,5
+label_concede,threshold,trees,pressure radius 5,0.04128,0.00495,0.00302,0.00238,5
+label_score,ablation,trees,4 minus control,0.07902,0.00528,0.07984,0.01349,5
+label_score,ablation,trees,4 minus goal_side,0.07908,0.00533,0.07738,0.01294,5
+label_score,ablation,trees,4 minus lanes,0.07901,0.00528,0.08081,0.01403,5
+label_score,ablation,trees,4 minus pressure,0.07903,0.0053,0.07856,0.01276,5
+label_score,layers,logistic,1 base rate,0.08294,0.00606,0.0,0.0,5
+label_score,layers,logistic,2 location,0.07995,0.00557,0.04584,0.01094,5
+label_score,layers,logistic,3 + event (VAEP),0.07865,0.00566,0.0792,0.0141,5
+label_score,layers,logistic,4 + 360 (all),0.07849,0.00548,0.0857,0.01684,5
+label_score,layers,logistic,xT only,0.08056,0.00561,0.03226,0.01408,5
+label_score,layers,trees,1 base rate,0.08294,0.00606,0.0,0.0,5
+label_score,layers,trees,2 location,0.0797,0.0056,0.05925,0.01075,5
+label_score,layers,trees,3 + event (VAEP),0.0791,0.00535,0.07449,0.01086,5
+label_score,layers,trees,4 + 360 (all),0.079,0.0053,0.08016,0.01334,5
+label_score,layers,trees,xT only,0.08,0.00566,0.04766,0.009,5
+label_score,threshold,trees,bypassed all visible,0.07899,0.0053,0.08003,0.01361,5
+label_score,threshold,trees,bypassed shared area,0.07901,0.0053,0.07975,0.01384,5
+label_score,threshold,trees,lanes 2 units,0.07896,0.00527,0.08066,0.01448,5
+label_score,threshold,trees,lanes 3 units,0.07902,0.00526,0.08026,0.01472,5
+label_score,threshold,trees,pressure radius 3,0.07899,0.00531,0.08015,0.01334,5
+label_score,threshold,trees,pressure radius 5,0.07899,0.00531,0.08005,0.01358,5

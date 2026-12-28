@@ -1,0 +1,324 @@
+---
+title: "England EURO 2024 Data Scouting Opposition Analysis Report"
+author: "Kabir Alvaro Hinduja-Obregon"
+output:
+  html_document:
+    theme: flatly          # navy headings and font
+    toc: true              # list of sections
+    toc_float: true        # keeps that list in the sidebar while scrolling
+    number_sections: true  # 1, 2, 2.1 and so on
+    self_contained: true   # images are stored inside the one HTML file
+    mathjax: null          # no formulas in this report
+    css: style.css         # SWOT table and PDF page settings
+---
+
+# SWOT and Recommendations
+
+A recommendation is made where I believe it can meaningfully impact performance. They are listed in order of priority, based on how actionable the adjustment is, how effective the adjustment is likely to be, and how much value a successful adjustment would bring.
+
+<table class="swot">
+<thead><tr><th>Priority</th><th>SWOT</th><th>What England show</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr>
+<td class="rank">1</td>
+<td class="type w">Weakness</td>
+<td><b>Very poor at converting box entries into good chances.</b> In controlled possession, only 17% of their box entries become a good chance, the 3rd lowest rate of the 24 teams.</td>
+<td><b>Train deep box defending</b> for situations where match circumstance may encourage it. It is worth considering more than usual, as it has been relatively much more effective against England.</td>
+</tr>
+<tr>
+<td class="rank">2</td>
+<td class="type t">Threat</td>
+<td><b>A very strong danger zone on the right-hand side of the final third.</b> In controlled possession, they complete about twice as many high-value actions there as the average team (11.5 against 5.3 per 90). Saka makes over a third of them.</td>
+<td><b>Limit the danger zone</b> in one of three ways:
+<ul>
+<li>Limit final third entries with a high-possession, high-pressing style (Spain).</li>
+<li>Limit final third entries with an aggressive midblock, including increased pressure on England's left-hand side (Serbia).</li>
+<li>Limit the actions inside the zone with very tight man-marking (Slovenia).</li>
+</ul></td>
+</tr>
+<tr>
+<td class="rank">3</td>
+<td class="type s">Strength</td>
+<td><b>Very effective from free kicks.</b> They create the 3rd most good chances from them in the tournament (0.52 per 90, median 0.19). They win the 2nd most fouls in the opposition half and send more players into the box than most teams (5.6 per delivery, median 4.2). Kane was involved in all 4 of those chances.</td>
+<td><b>Prepare for the free kick threat:</b>
+<ul>
+<li>Be cautious not to foul Bellingham and Saka when they are in unthreatening positions.</li>
+<li>Prepare for the box overloads.</li>
+<li>Mark or block Kane in the box on the first ball, the second ball and beyond.</li>
+</ul></td>
+</tr>
+<tr>
+<td class="rank">4</td>
+<td class="type o">Opportunity</td>
+<td><b>Spain exploited the left-hand side of England's defense.</b> In Luke Shaw's first start of the tournament, Spain completed 16 high-value actions in the zone he was defending. England conceded 3.0 per 90 there in their other six games.</td>
+<td><b>Target Shaw's defensive zone if he plays,</b> especially in a back four. It could provide a way through a defense that is very difficult to penetrate.</td>
+</tr>
+<tr>
+<td class="rank">5</td>
+<td class="type t">Threat</td>
+<td><b>Inadequately pressured transitional space on the right hand side of England's midfield third.</b> While England produced more high-value actions there than the average team (2.6 against 2.1 per 90), only 8% of their on-ball actions there were under pressure, compared to 22% for the average team.</td>
+<td><b>Close the space on their counters:</b>
+<ul>
+<li>Use a more aggressive rest defense position for our left-sided defender when we attack in England's half.</li>
+<li>Counterpress intentionally when England regain the ball in this zone, to limit their progression.</li>
+</ul></td>
+</tr>
+<tr>
+<td class="rank">&ndash;</td>
+<td class="type s">Strength</td>
+<td><b>An incredibly strong defense.</b> England conceded the 2nd fewest good chances in the competition (1.70 per 90, median 3.12).</td>
+<td><b>Overall focus:</b> shutting down their weaker attack may be the most fruitful route to a result.</td>
+</tr>
+</tbody>
+</table>
+
+# Opening Note
+
+Evidence based match preparation has been developing for as long as the game itself, from playing more expressively against a team with a poor recent results page, to starting an extra center back to handle the league's top goalscorers, to adjusting a pressing trap based on a midfielder's late movements spotted on video. Modern Data work is yet another extension of this practice.
+
+Few things can replace the gut feeling of a coach: an instinct pushing you towards one of many possible decisions for the game ahead. Data is not intended to make the decision for the coach. It is not a solution manual but rather, if done well, a torch that sheds light on different paths forward, so that the coach can make their decision armed with the best possible information.
+
+Data may not be able to analyze any event to the same degree a human eye can, but it has the unique ability to be able to analyze every event. This report is built on Data's ability to categorize the style of every possession, value the threat of every action, and map team positioning at every moment, with the goal of maximizing our team's result against England.
+
+Throughout this report we will look at:
+
+1. **WHAT** England's strengths and weaknesses are compared to the average EURO 2024 team.
+2. **WHERE** on the field these differences are concentrated.
+3. **WHY** do these differences happen, and **WHO** is involved?
+4. **HOW** can we **RESPOND** to this information to reduce their advantages and punish their weaknesses.
+
+Let's get started.
+
+# Overview
+
+## Quality and Style
+
+England became only the fourth team in the history of the men's European Championships to reach back to back finals, and the first to lose both. Their underlying performance data tells a much different story than their second consecutive second place finish.
+
+::: {.split .even .overview}
+::: {.side}
+**Quality:** based on the quality of the shots they took and gave away (xG difference), England rank as one of the competition's most average teams (12th of 24). Their 0.85 expected goals per 90 make them the tournament's 6th worst attack, while their very strong 0.79 expected goals allowed per 90 (4th best), combined with a little luck, allowed for their unlikely run to the final.
+
+**In-Possession style:** England are a ball dominant team capable of holding the ball in the opposition half (83rd percentile for possession, 79th for possession in the opposition half), reflected by a high back line when they have controlled possession (67th percentile). However they offer little during offensive transitions, ranking 18th of 24 for final third entries from counter attacking situations.
+
+**Out-Of-Possession style:** They are not a defensively aggressive side: they rank in the bottom third for their frequency of defensive actions (OPPDA), counterpress the least of any team, and hold an average defensive line height when facing controlled possession. They are hard to penetrate during their defensive transitions, allowing the 2nd fewest final third entries from counter attacking situations in the tournament.
+:::
+
+<div class="map"><img src="images/pizza_england.png" alt="Pizza chart of England's quality and style: in possession on the right, out of possession on the left"></div>
+:::
+
+<div class="key shaded">
+<div><b>Chart:</b> box = percentile among the 24 teams (dashed ring = 50th). Bold number = England's value, per 90 unless shown.</div>
+<div><b>Percentile:</b> green = better. Lower raw value is better for xG against, OPPDA and entries allowed.</div>
+<div><b>Line height:</b> green = higher line, not necessarily better or worse.</div>
+<div><b>OPPDA:</b> opponents' completed passes per England defensive action. Lower number = more aggressive = higher percentile.</div>
+<div><b>Counter attacks:</b> the final third is reached within 7 seconds of the ball being won.</div>
+<div><b>Counterpressing actions:</b> losses followed by an England defensive action within 8 seconds.</div>
+</div>
+
+## Expected Shape
+
+England have alternated between their primary 4-2-3-1 and their secondary 3-4-3 throughout the tournament.
+
+**In possession,** both systems appear near identical. They build up in a <span class="nb">4-2-4</span>. In the progression phase, one of the midfield pivots drops into the back line, pushing the left back into the winger's space and the left winger into a second 10 position, which creates a <span class="nb">4-1-4-1</span>. When attempting to penetrate the final third, a wide defender pushes into midfield to form a <span class="nb">3-2-5</span>.
+
+**Out of possession** is where they differ. The <span class="nb">4-2-3-1</span> defends in a <span class="nb">4-4-2</span> throughout the phases. The <span class="nb">3-4-3</span> defends in a <span class="nb">5-2-3</span>, trading a striker for an extra center back, with the two wide players higher and narrower to support the lone striker in the block. The team can flex between both shapes with the same players, and occasionally slip from a <span class="nb">4-4-2</span> into a <span class="nb">5-4-1</span> when defending deep.
+
+<div><img src="images/both_shapes.png" alt="England's average positions in the primary 4-2-3-1 and the secondary 3-4-3, in possession and out of possession" class="shapes"></div>
+
+<div class="key">
+<div><b>Dots:</b> average positions in open play, before the formation changed. England attack upwards. Names are a best match, some adjusted by hand.</div>
+<div><b>Estimates:</b> Shaw's dot is based on Trippier, and some of Pickford's are estimated.</div>
+</div>
+
+## Chance Creation and Concession
+
+To understand how England create and concede, we looked at every good chance. A good chance is an attack with an expected goal value of at least 0.10. Each chance was then classified by how the attack began and how quickly it turned into a shooting opportunity.
+
+**Creating**
+
+- England's attack ranks in the bottom quarter of teams for good chances created.
+- Chance creation from controlled possession and direct counters are both below the median (38th and 33rd percentile).
+- Set pieces are their only above average source of good chances (67th percentile).
+
+<img src="images/chances_created_table.png" alt="Good chances created" class="wide" style="width: 94%; margin: 5px auto">
+
+**Conceding**
+
+- England gave up the 2nd fewest good chances in the competition.
+- They were among the best teams at preventing them from controlled possession (79th percentile) and set pieces (88th percentile).
+- They were slightly better than the median against direct counters (58th percentile).
+
+<img src="images/chances_conceded_table.png" alt="Good chances conceded" class="wide" style="width: 94%; margin: 5px auto">
+
+<div class="note">EURO 2024 was an anomaly for its lack of transitional chance creation. Only 11% of good chances came from direct counters and 2% from high turnovers, with only a handful of teams showing the high-pressing and counter attacking behavior customary in modern leagues.</div>
+
+# Priority One: Box Defending
+
+- England have mediocre chance creation quality from controlled possession situations, with 1.43 good chances per 90 putting them in the bottom 38% of teams at EURO 2024.
+- A majority of this underperformance comes from their inability to convert box entries from their attacks in controlled possession into good chances, creating just one good chance for every six box entries (17%), making them the third most ineffective team in this situation at the tournament.
+
+<img src="images/chance_progression.png" alt="England's chance progression from controlled possession" class="mid">
+
+<img src="images/conversion_by_opponent.png" alt="England's box entry to good chance conversion by opponent" class="wide" style="width: 94%; margin: 5px auto">
+
+**Recommendation:** prepare deep box defending for situations where match circumstance may encourage it. England's consistent struggles inside the box make this choice much more viable and worth considering.
+
+**Why it comes first:** it is straightforward preparation to add to the matchday toolkit, England have struggled consistently in these situations, and it directly limits the source of most of England's good chances (61%).
+
+# Priority Two: The Danger Zone
+
+::: {.split .even}
+::: {.side}
+While England's attack from controlled possession is underwhelming, they are exceptionally dangerous in one particular zone. It sits on the right-hand side of the final third, outlined in green on the map. There they complete about twice as many high-value actions as the average team (11.5 against 5.3 per 90). Bukayo Saka is responsible for over a third of the high-value actions in the zone (34 of 88). A high-value action is one that improves the team's chance of scoring by at least 0.5 percentage points.
+
+**Recommendation:** limit the danger zone. England's games against Spain, Serbia and Slovenia offer three different solutions. Each held England to 5.0 possessions per 90 with a high-value action in the zone, against an average of 7.3.
+:::
+
+<div class="map" style="flex-basis: 41%"><img src="images/danger_zone_map.png" alt="England's high-value actions in controlled possession"></div>
+:::
+
+<img src="images/danger_zone_by_opponent.png" alt="England's path through the danger zone by opponent" class="wide">
+
+::: {.split .even}
+::: {.side}
+Spain and Serbia both stopped the danger by restricting the number of final third entries England were able to achieve in controlled possession. Where they differ is how.
+:::
+
+<div class="map" style="flex-basis: 58%"><img src="images/spain_serbia_entries.png" alt="How Spain and Serbia limited England's entries"></div>
+:::
+
+## Option 1: Keep the ball away from England (Spain)
+
+Spain stopped England at the source. Spain's high-possession style and defensive aggression, facing off against England's passive profile, ensured England did not have much of the ball to threaten Spain with. England entered the opposition half just 13.0 times per 90, against their average of 25.4.
+
+<img src="images/spain_possession.png" alt="Possession and defensive aggression, Spain v England" class="mid">
+
+## Option 2: Block the way into the final third (Serbia)
+
+::: {.split .even}
+::: {.side}
+Serbia did not dominate the ball, but limited final third penetration by defending aggressively in the midfield. This is evidenced by Serbia's OPPDA being the lowest of any England opponent (highest frequency of defensive actions) once England had passed the halfway line and were trying to enter the final third (6.4, against an average of 14.0 across the other six games).
+
+Crucially, Serbia's defensive pressure differed not just in intensity but in location. England's left-sided actions were pressed almost 3 times as frequently by Serbia as by the other six opponents (42% against 15%). This increased pressure was accompanied by a lack of high-value progressive actions from that zone. It was a focused and successful strategy rarely seen across the rest of England's games.
+:::
+
+<div class="map"><img src="images/serbia_pressure.png" alt="Where England were pressed between halfway and the final third, the other six games and Serbia"></div>
+:::
+
+<img src="images/serbia_maps_in_a_row.png" alt="High-value actions and pressure faced, Serbia and the other six games" class="wide" style="width: 94%; margin: 5px auto">
+
+## Option 3: Mark tightly inside the zone (Slovenia)
+
+Slovenia did not prevent the ball from moving into the danger zone. They weakened England's ability to generate high-value actions once in that zone. This was done by adopting the tightest man-marking in the danger zone of any team, especially towards the first receiver. Only 33% of England's possessions in the zone produced a high-value action, against an average of 58%.
+
+<div class="pair">
+<div style="flex: 0.745 1 10px"><img src="images/marking_table_report.png" alt="How close defenders were when England received the ball in the zone"></div>
+<div style="flex: 1.633 1 10px"><img src="images/slovenia_marking.png" alt="How tightly England's players in the zone were marked"></div>
+</div>
+
+**Why it comes second:** there are multiple clear and implementable potential solutions, already match-tested. These solutions were clearly effective, with England creating only 2 good chances from controlled possession across these three games, and 9 in the other four. The threat this zone poses is real but centralized: left unaddressed, England have a way to threaten in a phase they otherwise struggle in; if focused on, their output can fall from mediocre to very poor.
+
+# Priority Three: Free Kicks
+
+- England create 0.78 good chances from set pieces per 90, the 67th percentile at the tournament.
+- Most of this comes from free kicks, where they rank 3rd of 24 teams (0.52 per 90, against a median of 0.19).
+
+<div class="pair">
+<div style="flex: 1.969 1 10px"><img src="images/set_piece_created.png" alt="Set-piece good chances created by England"></div>
+<div style="flex: 2.106 1 10px"><img src="images/attacking_free_kicks.png" alt="England's attacking free kicks"></div>
+</div>
+
+::: {.split .even}
+::: {.side}
+Their large edge in offensive free kicks is explained by three factors:
+
+- The rate at which they draw fouls in the opposition half
+- The numbers they send into the box
+- Harry Kane
+
+**1. Fouls drawn.** England win the 2nd most fouls in the opposition half (6.0 per 90), and rank 7th after adjusting for possession there. Bellingham and Saka win 46% of them, and rank 1st and 2nd in the tournament for total fouls won there.
+
+**2. Overload.** England send 5.6 players into the box for free kick deliveries, against a median of 4.2 (92nd percentile).
+:::
+
+<div class="map" style="flex-basis: 44%"><img src="images/fouls_won_map.png" alt="Fouls England won in the opposition half"></div>
+:::
+
+**3. Harry Kane.** Kane was involved in all 4 of England's good chances from free kicks, the most from this situation of any player in the tournament. He took 3 of the shots, all headers: a first ball, a second ball and a cross from a short free kick.
+
+<img src="images/kane_free_kicks.png" alt="England's good chances from free kicks and Kane's part in them" class="wide">
+
+**Recommendation:** prepare for the free kick threat.
+
+- Be cautious not to foul Bellingham and Saka when they are in unthreatening positions.
+- Prepare for the box overloads.
+- Mark Kane closely, or block his runs, on the first ball, the second ball and beyond.
+
+**Why it comes third:** free kicks are England's biggest attacking danger, with many of their advantages simple and player specific, so any action that appropriately addresses them would do so cleanly. However, finding specific implementable actions may be more difficult than with the first two priorities, as fouls are hard to eliminate entirely, and preparing for the overloads and for Kane depends largely on the existing set piece methodology.
+
+**Additional Note - England Set Piece Defense:** England's strong set piece defensive record comes largely from giving away the 2nd fewest corners and own-half free kicks, even after adjusting for possession.
+
+# Priority Four: Luke Shaw
+
+England's weakest defensive performance of the tournament by some distance came against Spain, where they conceded 7 good chances, 4 of them from controlled possession. In their other six games they averaged 0.9 and 0.8 per 90. While the general quality of Spain played a large role in this, identifying where Spain exploited England can lend a useful chance creation blueprint.
+
+- In controlled possession, Spain completed 16 high-value actions in the zone outlined on England's left, compared to the 3.0 per 90 England conceded there in their other six games, and a tournament team average of 5.7 per 90.
+- While Spain are strong in this zone, they completed 107% more high-value actions from controlled possession here against England than they did on average in their other games.
+
+<div class="pair">
+<div style="flex: 1.194 1 10px"><img src="images/shaw_zone_conceded.png" alt="Controlled possession: high-value actions England conceded, Spain and the other six games"></div>
+<div style="flex: 1.604 1 10px"><img src="images/spain_v_own_average.png" alt="Controlled possession: Spain's high-value actions against England and in their other games"></div>
+</div>
+
+::: {.split}
+::: {.side}
+This zone overlaps closely with Luke Shaw's defensive map for the game. His inclusion is a likely reason for this concentration, as the big change England made for the final was rushing Luke Shaw back from injury to make his first start not just of the tournament but in almost five months. This game was also his only appearance in the tournament in a back four rather than a back five.
+
+**Recommendation:** target Shaw's defensive zone if he plays, especially in a back four. It could provide a way through a defense that is otherwise very difficult to penetrate.
+
+**Why it comes fourth:** it is actionable, and the danger it would pose to England is substantial. However, its effectiveness is unclear, because the evidence comes from only one game, against a team that is strong in this zone.
+:::
+
+<div class="map" style="flex-basis: 33%"><img src="images/shaw_map.png" alt="Shaw's defensive actions against Spain, in England's half"></div>
+:::
+
+# Priority Five: Direct Counters
+
+- England's direct counters were mediocre, ranking at the 33rd percentile with only 0.13 good chances per 90.
+- However, they outperformed the average team down the right, completing more high-value actions than average in zones 1 and 3 (marked below) despite creating little overall.
+
+::: {.split .even}
+::: {.side}
+Usually, a team faces more pressure in the areas they are able to generate high-value actions from, and less in the areas they are less dangerous in. This can be seen in zones 1 and 2.
+
+Zone 3, on the right half of the midfield third, breaks that pattern. While England produced more high-value actions there than the average team (2.6 against 2.1 per 90), only 8% of their on-ball actions there were under pressure, compared to 22% for the average team. This suggests either a structural advantage for England, or a deficiency in the opponent's shape or strategy.
+:::
+
+<div class="map"><img src="images/counter_zones.png" alt="Direct counters: England's high-value actions and pressure faced, with zones 1, 2 and 3"></div>
+:::
+
+::: {.split .even}
+::: {.side}
+The tracking data suggest two patterns that lead to this situation, each with its own response.
+
+**1. Deep Regains.** After winning the ball in their own half, England move it quickly into the free space on the right flank, most often to Saka.
+
+**2. High Regains.** After England win the ball in the opposition half, the defender, most often Guehi, is unpressured and able to play through the opposition.
+
+**Recommendation:** close the space on their counters.
+
+- Use a more aggressive rest defense position for our left-sided defender when we attack in England's half, to limit the freedom England have in this zone when transitioning from a deep position.
+- Counterpress intentionally when England regain the ball in this zone, to limit their progression.
+:::
+
+<div class="map"><img src="images/counter_regains.png" alt="Where England won the ball and who made the high-value actions"></div>
+:::
+
+**Why it comes fifth:** both adjustments are actionable. However, due to the small sample size of these events and England's relative weakness in this phase of play, the effectiveness and impact of a successful adjustment are less certain than for the other recommendations.
+
+# Closing Note - Going Beyond Data
+
+This report has aimed to find the most valuable adjustments a team can make to maximize their result against England by analyzing patterns across the thousands of moments in England's EURO 2024 campaign. Where this report struggles is in identifying valuable adjustments for key moments which are not frequent enough to appear as a pattern in this limited dataset. Whether it's the impact of a valuable substitute whose quality signal is limited by their minutes, the effectiveness of a specific corner routine or pressing trap, or the tendencies of a manager when the game plan goes horribly wrong, there are numerous infrequent and qualitative behaviors and insights the video analysts and coaching staff can identify beyond the report.
+
+Furthermore, while this report does its best to recommend actionable on-field adjustments for the coaches to implement, how these recommendations are interpreted in the context of our team and tactical toolkit, and trained to the finest detail, is dictated by the coaching and performance staff: Which in-possession shape best allows for the team's transition into a low block? Who is best suited to take advantage of Luke Shaw's shortcomings? What solution to England's danger zone best complements our existing game model? This report is not meant to have every answer, but rather to help make sure our key decision makers - our teammates - are asking the right questions.

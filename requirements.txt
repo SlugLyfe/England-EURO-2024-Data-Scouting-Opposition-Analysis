@@ -1,0 +1,13 @@
+# The packages the notebook needs. Its first cell installs these versions (Python 3.12, 3.13 or 3.14)
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+mplsoccer==1.8.2
+pyarrow==27.0.0
+statsbombpy==1.22.0
+jinja2==3.1.6
+
+# Connects a notebook app to Python (Anaconda and Jupyter already include it)
+ipykernel

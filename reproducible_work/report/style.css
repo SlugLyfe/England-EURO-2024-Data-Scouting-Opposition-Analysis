@@ -1,0 +1,67 @@
+/* SWOT table: full width, thin grey lines, dark header in the theme's navy */
+.swot { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px 0; }
+.swot th { background: #2c3e50; color: #ffffff; padding: 7px 9px; text-align: left; }
+.swot td { border: 1px solid #d5d8dc; padding: 7px 9px; vertical-align: top; }
+.swot ul { margin: 4px 0 0 0; padding-left: 16px; }
+.swot .rank { font-size: 20px; font-weight: bold; text-align: center; vertical-align: middle; }
+
+/* One colour per SWOT type, always shown with its word */
+.swot .type { font-weight: bold; white-space: nowrap; }
+.swot .s { border-left: 6px solid #18806a; }
+.swot .w { border-left: 6px solid #c0392b; }
+.swot .o { border-left: 6px solid #2471a3; }
+.swot .t { border-left: 6px solid #ca6f1e; }
+
+/* PDF version: Letter pages, no sidebar, text uses the full width */
+@page { size: Letter; margin: 14mm; }
+@media print {
+  #TOC { display: none; }
+  .toc-content { width: 100% !important; padding: 0 !important; float: none !important; }
+  .main-container { max-width: none !important; width: 100% !important; }
+  body { font-size: 12.5px; }
+  h1 { font-size: 24px; margin-top: 14px; }
+  h2 { font-size: 18px; margin-top: 12px; }
+  .swot { font-size: 11.5px; width: 99.5%; } /* keeps the whole table on page 1 */
+  .swot th, .swot td { padding: 5px 9px; }   /* a little tighter, so the bottom row stays on page 1 */
+  .swot tr { break-inside: avoid; }
+  .swot th { background: #2c3e50 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; }
+  h1, h2 { break-after: avoid; }
+}
+
+/* Images: "mid" for small tables, "wide" for full-width images */
+img.mid { display: block; width: 78%; margin: 5px auto; }
+img.wide { display: block; width: 100%; margin: 5px 0; }
+img.shape { display: block; width: 68%; margin: 8px auto; }   /* the two team shape images */
+
+/* A side note: light grey box with a navy edge */
+.note { background: #f4f6f7; border-left: 5px solid #2c3e50; padding: 7px 11px; margin: 10px 0; font-size: 0.9em; }
+@media print {
+  img, .note { break-inside: avoid; }
+  img.mid { width: 70%; }
+  .note { -webkit-print-color-adjust: exact; }
+}
+
+/* "split": an image on the left with text beside it */
+.split { display: flex; gap: 22px; align-items: flex-start; margin-bottom: 10px; }
+.split .map { flex: 0 0 40%; }
+.split .map img { width: 100%; }
+.split .side { flex: 1; }
+@media print { .split { break-inside: avoid; } .split .map { flex-basis: 36%; } }
+@media print { p:has(+ ul) { break-after: avoid; } }   /* keeps a line with the list it introduces */
+/* "pair": two images side by side at the same height (each one's share of the width follows its shape, plus 10px for its trim) */
+.pair { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; break-inside: avoid; }
+.pair img { width: 100%; }
+/* "even": a split with two equal columns, and the text centred against its image */
+.split.even { align-items: center; margin-bottom: 14px; }
+.split.even .map { flex-basis: 50%; }
+@media print { .split.even .map { flex-basis: 50%; } }
+/* "key": the small print under a chart, one line per point */
+.key { font-size: 0.85em; line-height: 1.3; color: #444444; margin: 0 0 12px 0; }
+.split.overview { margin-bottom: 0; align-items: flex-end; }   /* the chart sits on its small print, so one trim holds both */
+@media print { .split.overview { gap: 16px; } .split.overview .map { flex-basis: 48.5%; } .overview .side p:last-child { margin-bottom: 0; } }
+.overview .side { padding-bottom: 6px; }
+.key.shaded { background: #e3e6ec !important; padding: 5px 10px; -webkit-print-color-adjust: exact; }   /* the pizza chart's lines, in the same shade as the chart's trim */
+img.shapes { display: block; width: 77%; margin: 2px auto 4px auto; }   /* the image of both team shapes */
+.map img, .pair img, img.wide, img.mid, img.shapes { background: #e3e6ec !important; padding: 5px; box-sizing: border-box; -webkit-print-color-adjust: exact; }   /* the same shaded trim around every table and graph */
+.nb { white-space: nowrap; }   /* keeps a formation such as 4-2-4 on one line */
+@media print { .key { break-inside: avoid; } .overview .side p { font-size: 12px; line-height: 1.42; margin-bottom: 7px; } }
